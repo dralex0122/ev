@@ -10,5 +10,5 @@ if tmux has-session -t loop_10min 2>/dev/null; then
 fi
 
 cd ~/ev-charger-accessibility
-tmux new-session -d -s loop_10min 'cd ~/ev-charger-accessibility && python3 -u availability_loops/run_10min_loop.py >> loop_10min_log.txt 2>&1'
+tmux new-session -d -s loop_10min 'cd ~/ev-charger-accessibility && python3 -u support/availability_loops/run_10min_loop.py >> loop_10min_log.txt 2>&1'
 echo "[$(date)] loop_10min 세션 자동 재시작 완료" >> ~/ev-charger-accessibility/boot_restart_log.txt

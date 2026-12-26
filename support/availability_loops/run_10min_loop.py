@@ -7,6 +7,7 @@ run_monthly_hourly.py(1시간 간격)를 대체해서 더 촘촘한 간격으로
 - NAS 업로드 로직은 기존과 동일
 - 원래 2026-07-22~2026-08-18 계획된 4주 수집이었으나(WINDOW_END로 종료 시각 하드코딩),
   4주 완료 후 계속 수집할지 결정 전까지 임시로 하루씩 연장하는 중(2026-08-19)
+- 2026-12-27 같은 조건(7개 도시·10분·NAS 업로드)으로 4주 재개: 2026-12-27~2027-01-24
 """
 
 import os
@@ -19,7 +20,7 @@ KST = timezone(timedelta(hours=9))
 INTERVAL_MINUTES = 10
 SNAPSHOT_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "district_availability_snapshot.py")
 
-WINDOW_END = datetime(2026, 8, 19, 23, 50, 0, tzinfo=KST)
+WINDOW_END = datetime(2027, 1, 24, 23, 50, 0, tzinfo=KST)
 
 NAS_SHARE = f"//{os.environ.get('NAS_HOST')}/cowork"
 NAS_USER = "dralex01"
